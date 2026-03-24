@@ -11,24 +11,8 @@
 <br>
 <button onclick="location.href='/result'">Перейти к обработке</button>
 
-<script>
+<script src="/js/client.js">
 
-  fetch('/api/data')
-    .then(res => res.json())
-    .then(data => {
-      sessionStorage.setItem('labData', JSON.stringify(data));
-      renderTable(data.rawArray);
-    });
-
-  function renderTable(arr) {
-    let html = '<table><tr>';
-    arr.forEach((val, i) => {
-      if (i > 0 && i % 5 === 0) html += '</tr><tr>';
-      html += `<td>${val.toFixed(3)}</td>`;
-    });
-    html += '</tr></table>';
-    document.getElementById('table-container').innerHTML = html;
-  }
 </script>
 </body>
 </html>

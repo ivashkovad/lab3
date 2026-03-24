@@ -12,22 +12,8 @@
 <br>
 <button onclick="location.href='/'">Назад</button>
 
-<script>
-  const data = JSON.parse(sessionStorage.getItem('labData'));
-  if (data) {
-    renderTable(data.sortedArray);
-    document.getElementById('min-value').innerHTML = `<h3>Минимальный элемент: ${data.minVal.toFixed(3)}</h3>`;
-  }
+<script src="/js/client.js">
 
-  function renderTable(arr) {
-    let html = '<table><tr>';
-    arr.forEach((val, i) => {
-      if (i > 0 && i % 5 === 0) html += '</tr><tr>';
-      html += `<td>${val.toFixed(3)}</td>`;
-    });
-    html += '</tr></table>';
-    document.getElementById('table-container').innerHTML = html;
-  }
 </script>
 </body>
 </html>
