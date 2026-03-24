@@ -6,7 +6,6 @@ const logic = require('./logic');
 const PORT = 3000;
 
 const server = http.createServer((req, res) => {
-  // Определяем путь к файлу
   let filePath = '';
 
   if (req.url === '/') {
